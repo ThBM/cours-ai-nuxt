@@ -11,8 +11,12 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.43",
+    "@ai-sdk/mistral": "^3.0.24",
+    "@ai-sdk/vue": "^3.0.116",
+    "@nuxt/ui": "^4.5.1",
     "ai": "^6.0.116",
     "nuxt": "^4.4.2",
+    "tailwindcss": "^4.2.1",
     "vue": "^3.5.30",
     "vue-router": "^5.0.3",
     "zod": "^4.3.6"

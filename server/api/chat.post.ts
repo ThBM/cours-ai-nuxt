@@ -1,19 +1,16 @@
 import { google } from "@ai-sdk/google";
-import { generateText } from "ai";
+import { mistral } from "@ai-sdk/mistral";
+import { convertToModelMessages, streamText } from "ai";
 import z from "zod";
 
 export default defineEventHandler(async (event) => {
-  const { message } = await readValidatedBody(
-    event,
-    z.object({
-      message: z.string(),
-    }).parse,
-  );
+  const { messages } = await readBody(event);
 
-  const { text } = await generateText({
-    model: google("gemini-2.5-flash"),
-    prompt: message,
+  const stream = streamText({
+    // model: google("gemini-2.5-flash"),
+    model: mistral("mistral-small-latest"),
+    prompt: await convertToModelMessages(messages),
   });
 
-  return { text };
+  return stream.toUIMessageStreamResponse();
 });
